@@ -259,16 +259,18 @@ window.Quarto = {
    
   <ul>
   <li><a href="#introd" id="toc-introd" class="nav-link active" data-scroll-target="#introd"><span class="header-section-number">11.1</span> Introdução</a></li>
-  <li><a href="#correlação-linear" id="toc-correlação-linear" class="nav-link" data-scroll-target="#correlação-linear"><span class="header-section-number">11.2</span> Correlação Linear</a></li>
-  <li><a href="#teste-de-hipóteses" id="toc-teste-de-hipóteses" class="nav-link" data-scroll-target="#teste-de-hipóteses"><span class="header-section-number">11.3</span> Teste de Hipóteses</a></li>
-  <li><a href="#regressão-linear-simples" id="toc-regressão-linear-simples" class="nav-link" data-scroll-target="#regressão-linear-simples"><span class="header-section-number">12</span> Regressão Linear Simples</a>
+  <li><a href="#correlação-linear" id="toc-correlação-linear" class="nav-link" data-scroll-target="#correlação-linear"><span class="header-section-number">11.2</span> Correlação Linear</a>
   <ul class="collapse">
-  <li><a href="#modelo-de-regressão-linear-simples" id="toc-modelo-de-regressão-linear-simples" class="nav-link" data-scroll-target="#modelo-de-regressão-linear-simples"><span class="header-section-number">12.1</span> Modelo de Regressão Linear Simples</a></li>
-  <li><a href="#estimação-dos-parâmetros-alpha-e-beta" id="toc-estimação-dos-parâmetros-alpha-e-beta" class="nav-link" data-scroll-target="#estimação-dos-parâmetros-alpha-e-beta"><span class="header-section-number">12.2</span> Estimação dos Parâmetros <span class="math inline">\(\alpha\)</span> e <span class="math inline">\(\beta\)</span></a></li>
-  <li><a href="#teste-de-hipóteses-para-o-modelo-de-regressão" id="toc-teste-de-hipóteses-para-o-modelo-de-regressão" class="nav-link" data-scroll-target="#teste-de-hipóteses-para-o-modelo-de-regressão"><span class="header-section-number">12.3</span> Teste de Hipóteses para o Modelo de Regressão</a></li>
-  <li><a href="#medidas-de-adequação-do-modelo" id="toc-medidas-de-adequação-do-modelo" class="nav-link" data-scroll-target="#medidas-de-adequação-do-modelo"><span class="header-section-number">12.4</span> Medidas de Adequação do Modelo</a></li>
+  <li><a href="#teste-de-hipóteses" id="toc-teste-de-hipóteses" class="nav-link" data-scroll-target="#teste-de-hipóteses"><span class="header-section-number">11.2.1</span> Teste de Hipóteses</a></li>
   </ul></li>
-  <li><a href="#exercícios-propostos" id="toc-exercícios-propostos" class="nav-link" data-scroll-target="#exercícios-propostos"><span class="header-section-number">13</span> Exercícios propostos</a></li>
+  <li><a href="#regressão-linear-simples" id="toc-regressão-linear-simples" class="nav-link" data-scroll-target="#regressão-linear-simples"><span class="header-section-number">11.3</span> Regressão Linear Simples</a>
+  <ul class="collapse">
+  <li><a href="#modelo-de-regressão-linear-simples" id="toc-modelo-de-regressão-linear-simples" class="nav-link" data-scroll-target="#modelo-de-regressão-linear-simples"><span class="header-section-number">11.3.1</span> Modelo de Regressão Linear Simples</a></li>
+  <li><a href="#estimação-dos-parâmetros-alpha-e-beta" id="toc-estimação-dos-parâmetros-alpha-e-beta" class="nav-link" data-scroll-target="#estimação-dos-parâmetros-alpha-e-beta"><span class="header-section-number">11.3.2</span> Estimação dos Parâmetros <span class="math inline">\(\alpha\)</span> e <span class="math inline">\(\beta\)</span></a></li>
+  <li><a href="#teste-de-hipóteses-para-o-modelo-de-regressão" id="toc-teste-de-hipóteses-para-o-modelo-de-regressão" class="nav-link" data-scroll-target="#teste-de-hipóteses-para-o-modelo-de-regressão"><span class="header-section-number">11.3.3</span> Teste de Hipóteses para o Modelo de Regressão</a></li>
+  </ul></li>
+  <li><a href="#medidas-de-adequação-do-modelo" id="toc-medidas-de-adequação-do-modelo" class="nav-link" data-scroll-target="#medidas-de-adequação-do-modelo"><span class="header-section-number">11.4</span> Medidas de Adequação do Modelo</a></li>
+  <li><a href="#exercícios-propostos" id="toc-exercícios-propostos" class="nav-link" data-scroll-target="#exercícios-propostos"><span class="header-section-number">12</span> Exercícios propostos</a></li>
   </ul>
 </nav>
     </div>
@@ -322,9 +324,8 @@ Figura&nbsp;11.1: Diferentes representações gráficas para a correlação.
 </figcaption>
 </figure>
 </div>
-</section>
-<section id="teste-de-hipóteses" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="teste-de-hipóteses"><span class="header-section-number">11.3</span> Teste de Hipóteses</h2>
+<section id="teste-de-hipóteses" class="level3" data-number="11.2.1">
+<h3 data-number="11.2.1" class="anchored" data-anchor-id="teste-de-hipóteses"><span class="header-section-number">11.2.1</span> Teste de Hipóteses</h3>
 <p>O coeficiente de correlação linear de Pearson (<span class="math inline">\(r\)</span>) é um estimador pontual do coeficiente de correlação populacional <span class="math inline">\(\rho\)</span> e, portanto, apresenta uma distribuição amostral envolvida. Para cada tamanho de amostra <span class="math inline">\(n\)</span> retirada da população, os pares de valores <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> apresentarão um valor diferente de <span class="math inline">\(r\)</span>. Assim, um critério para testar se o coeficiente de correlação existe realmente na população, e não resulta por mero acaso, é dado pelas hipóteses:</p>
 <p><span class="math display">\[
 \begin{cases}
@@ -348,14 +349,8 @@ P\left[tgh\left(arctgh(r) - \frac{Z_{\frac{\alpha}{2}}}{\sqrt{n-3}}\right) &lt; 
 <div id="exm-corr" class="theorem example">
 <p><span class="theorem-title"><strong>Exemplo 11.1</strong></span> Um Engenheiro Agrônomo conduziu um estudo com a cultura do milho, em que o objetivo era verificar a influência de diferentes níveis de irrigação (X), na produtividade da cultura (Y). Os resultados obtidos foram os seguintes:</p>
 <div class="cell">
-<div id="tbl-dadosmilho" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dadosmilho-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;11.1: Dados de irrigação e produtividade do milho.
-</figcaption>
-<div aria-describedby="tbl-dadosmilho-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: right;">X</th>
@@ -395,9 +390,6 @@ Tabela&nbsp;11.1: Dados de irrigação e produtividade do milho.
 </table>
 </div>
 </div>
-</figure>
-</div>
-</div>
 <p>em que:</p>
 <ul>
 <li>X é o nível de irrigação (mm/dia);</li>
@@ -416,11 +408,6 @@ Figura&nbsp;11.2: Diagrama de dispersão para os dados do exemplo.
 </div>
 <p>Observa-se pelo diagrama de dispersão que existe uma relação entre a produtividade da cultura do milho e o nível de irrigação utilizado, ou seja, quando aumentou-se o nível de irrigação a produtividade da cultura também aumentou.</p>
 <p>Através de (<a href="#eq-correlacao" class="quarto-xref"><span>11.1</span></a>) pode-se calcular o coeficiente de correlação de Pearson, dado por:</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9746459</code></pre>
-</div>
-</div>
 <p><span class="math display">\[\begin{align}
         r &amp;=\frac{0,5(6.536,0)+ \cdots +3,5(7.828,0)-\frac{(0,5+ \cdots +3,5)(6.536,0+ \cdots + 7.828,0)}{7}}{\sqrt{
                 \begin{array}{l}
@@ -460,11 +447,6 @@ Figura&nbsp;11.3: Regiões de aceitação e rejeição de <span class="math inli
 </figure>
 </div>
 <p>Calculando o valor de <span class="math inline">\(t\)</span> através de (<a href="#eq-testTcorrelacao" class="quarto-xref"><span>11.2</span></a>), tem-se:</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 9.740102</code></pre>
-</div>
-</div>
 <p><span class="math display">\[
 t_{c}=\frac{0,9747\sqrt{7-2}}{\sqrt{1-0,9747^2}}=9,75.
 \]</span></p>
@@ -486,6 +468,7 @@ Z_{0,025}=1,96.
 \]</span></p>
 <p>Através de (<a href="#eq-iccorrelacao" class="quarto-xref"><span>11.3</span></a>) tem-se o intervalo de confiança, dado por:</p>
 <p><span class="math display">\[
+\tiny
 tgh\left(arctgh(0,9747)-\frac{1,96}{\sqrt{7-3}}\right)&lt; \rho &lt;  tgh\left(arctgh(0,9747)+\frac{1,96}{\sqrt{7-3}}\right)
 \]</span></p>
 <p><span class="math display">\[
@@ -500,15 +483,16 @@ tgh(1,1987) &lt; \rho &lt; tgh(3,1587)
 <p>Esse resultado mostra que é de 95,0% a confiança do verdadeiro valor do coeficiente de correlação estar entre 0,8333 e 0,9964.</p>
 </div>
 </section>
-<section id="regressão-linear-simples" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> Regressão Linear Simples</h1>
+</section>
+<section id="regressão-linear-simples" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="regressão-linear-simples"><span class="header-section-number">11.3</span> Regressão Linear Simples</h2>
 <p>No exemplo anterior, o objetivo era verificar a influência de diferentes níveis de irrigação (X) na produtividade (Y) da cultura do milho. Além da correlação, outro método utilizado para explorar a natureza dessa relação é a regressão linear simples, que quantifica o efeito de X sobre Y, permitindo estimar o valor de Y a partir de um dado valor de X.</p>
-<section id="modelo-de-regressão-linear-simples" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="modelo-de-regressão-linear-simples"><span class="header-section-number">12.1</span> Modelo de Regressão Linear Simples</h2>
+<section id="modelo-de-regressão-linear-simples" class="level3" data-number="11.3.1">
+<h3 data-number="11.3.1" class="anchored" data-anchor-id="modelo-de-regressão-linear-simples"><span class="header-section-number">11.3.1</span> Modelo de Regressão Linear Simples</h3>
 <p>Sejam <span class="math inline">\(n\)</span> pares de valores de duas variáveis quantitativas X e Y, e admitindo-se Y função linear de X, tem-se o modelo de regressão linear simples dado por:</p>
 <p><span id="eq-modreglin"><span class="math display">\[
 Y_{i}=\alpha + \beta X_{i} + e_{i}, \quad i = 1,2,\ldots, n,
-\tag{12.1}\]</span></span></p>
+\tag{11.4}\]</span></span></p>
 <p>em que:</p>
 <ul>
 <li><span class="math inline">\(Y_i\)</span> representa a variável dependente ou resposta;</li>
@@ -518,8 +502,8 @@ Y_{i}=\alpha + \beta X_{i} + e_{i}, \quad i = 1,2,\ldots, n,
 <li><span class="math inline">\(e_i\)</span> é o erro aleatório (ou resíduo) associado a cada observação.</li>
 </ul>
 </section>
-<section id="estimação-dos-parâmetros-alpha-e-beta" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="estimação-dos-parâmetros-alpha-e-beta"><span class="header-section-number">12.2</span> Estimação dos Parâmetros <span class="math inline">\(\alpha\)</span> e <span class="math inline">\(\beta\)</span></h2>
+<section id="estimação-dos-parâmetros-alpha-e-beta" class="level3" data-number="11.3.2">
+<h3 data-number="11.3.2" class="anchored" data-anchor-id="estimação-dos-parâmetros-alpha-e-beta"><span class="header-section-number">11.3.2</span> Estimação dos Parâmetros <span class="math inline">\(\alpha\)</span> e <span class="math inline">\(\beta\)</span></h3>
 <p>Para estimação dos parâmetros <span class="math inline">\(\alpha\)</span> e <span class="math inline">\(\beta\)</span> são feitas as seguintes pressuposições do modelo:</p>
 <ul>
 <li><span class="math inline">\(E(e_{i})=0,0 \Rightarrow E(Y_{i})=\alpha + \beta X_{i}\)</span>;</li>
@@ -531,18 +515,18 @@ Y_{i}=\alpha + \beta X_{i} + e_{i}, \quad i = 1,2,\ldots, n,
 <p><span class="math display">\[
 e_{i} \sim N(0,0; \sigma^{2}).
 \]</span></p>
-<p>Satisfeitas as pressuposições do modelo, a estimação dos parâmetros <span class="math inline">\(\beta\)</span> e <span class="math inline">\(\alpha\)</span> é feita através do método dos Mínimos Quadrados, cujos estimadores são dados por (<a href="#eq-beta" class="quarto-xref"><span>12.2</span></a>) e (<a href="#eq-alfa" class="quarto-xref"><span>12.3</span></a>), respectivamente.</p>
+<p>Satisfeitas as pressuposições do modelo, a estimação dos parâmetros <span class="math inline">\(\beta\)</span> e <span class="math inline">\(\alpha\)</span> é feita através do método dos Mínimos Quadrados, cujos estimadores são dados por (<a href="#eq-beta" class="quarto-xref"><span>11.5</span></a>) e (<a href="#eq-alfa" class="quarto-xref"><span>11.6</span></a>), respectivamente.</p>
 <p><span id="eq-beta"><span class="math display">\[
 \hat{\beta}=\frac{\sum_{i=1}^{n}X_{i}Y_{i}-\frac{\sum_{i=1}^{n}X_{i}\sum_{i=1}^{n}Y_{i}}{n}}{\sum_{i=1}^{n}X_{i}^{2}-\frac{\left(\sum_{i=1}^{n}X_{i}\right)^2}{n}},
-\tag{12.2}\]</span></span></p>
+\tag{11.5}\]</span></span></p>
 <p>e</p>
 <p><span id="eq-alfa"><span class="math display">\[
 \hat{\alpha}=\frac{\sum_{i=1}^{n}Y_{i}}{n}-\hat{\beta}\frac{\sum_{i=1}^{n}X_{i}}{n}=\bar{Y}-\hat{\beta}\bar{X}.
-\tag{12.3}\]</span></span></p>
+\tag{11.6}\]</span></span></p>
 </section>
-<section id="teste-de-hipóteses-para-o-modelo-de-regressão" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="teste-de-hipóteses-para-o-modelo-de-regressão"><span class="header-section-number">12.3</span> Teste de Hipóteses para o Modelo de Regressão</h2>
-<p>Para verificar a significância de um modelo de regressão linear simples, expresso em <a href="#eq-modreglin" class="quarto-xref"><span>12.1</span></a>, é suficiente testar o parâmetro <span class="math inline">\(\beta\)</span>, pois este sendo estatisticamente igual a 0,0, isso significa que as variações da variável regressora X não explicam em nada as variações da variável dependente Y.</p>
+<section id="teste-de-hipóteses-para-o-modelo-de-regressão" class="level3" data-number="11.3.3">
+<h3 data-number="11.3.3" class="anchored" data-anchor-id="teste-de-hipóteses-para-o-modelo-de-regressão"><span class="header-section-number">11.3.3</span> Teste de Hipóteses para o Modelo de Regressão</h3>
+<p>Para verificar a significância de um modelo de regressão linear simples, expresso em <a href="#eq-modreglin" class="quarto-xref"><span>11.4</span></a>, é suficiente testar o parâmetro <span class="math inline">\(\beta\)</span>, pois este sendo estatisticamente igual a 0,0, isso significa que as variações da variável regressora X não explicam em nada as variações da variável dependente Y.</p>
 <p>Dessa forma as hipóteses de interesse são:</p>
 <p><span class="math display">\[
 \begin{cases}
@@ -550,12 +534,12 @@ H_{0}: \beta=0,0;\\
 H_{a}: \beta \neq 0,0.
 \end{cases}
 \]</span></p>
-<p>Esta hipótese será testada através do Teste <span class="math inline">\(F\)</span> aplicado à análise de variância, dada pelo quadro apresentado na <a href="#tbl-anavareg" class="quarto-xref">Tabela&nbsp;<span>12.1</span></a>.</p>
+<p>Esta hipótese será testada através do Teste <span class="math inline">\(F\)</span> aplicado à análise de variância, dada pelo quadro apresentado na <a href="#tbl-anavareg" class="quarto-xref">Tabela&nbsp;<span>11.1</span></a>.</p>
 <div class="cell">
 <div id="tbl-anavareg" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-anavareg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;12.1: Quadro de análise de variância para análise do modelo de regressão linear simples.
+Tabela&nbsp;11.1: Quadro de análise de variância para análise do modelo de regressão linear simples.
 </figcaption>
 <div aria-describedby="tbl-anavareg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -613,88 +597,78 @@ Tabela&nbsp;12.1: Quadro de análise de variância para análise do modelo de re
 <li><span class="math inline">\(QM\)</span> é o quadrado médio para cada <span class="math inline">\(FV\)</span>;</li>
 <li><span class="math inline">\(F\)</span> é a estatística <span class="math inline">\(F\)</span>.</li>
 </ul>
-<p>A soma de quadrados total é dada por (<a href="#eq-sqtotal" class="quarto-xref"><span>12.4</span></a>).</p>
+<p>A soma de quadrados total é dada por (<a href="#eq-sqtotal" class="quarto-xref"><span>11.7</span></a>).</p>
 <p><span id="eq-sqtotal"><span class="math display">\[
 SQTotal=\sum_{i=1}^{n}y_i^2-\frac{\left(\sum_{i=1}^{n}y_i\right)^2}{n}.
-\tag{12.4}\]</span></span></p>
-<p>A soma de quadrados da regressão é dada por (<a href="#eq-sqregressao" class="quarto-xref"><span>12.5</span></a>).</p>
+\tag{11.7}\]</span></span></p>
+<p>A soma de quadrados da regressão é dada por (<a href="#eq-sqregressao" class="quarto-xref"><span>11.8</span></a>).</p>
 <p><span id="eq-sqregressao"><span class="math display">\[
 SQRL=\frac{\left(\sum_{i=1}^{n}x_{i}y_{i}-\frac{\sum_{i=1}^{n}x_{i}\sum_{i=1}^{n}y_{i}}{n}\right)^2 }{\sum_{i=1}^{n}x_{i}^{2}-\frac{\left(\sum_{i=1}^{n}x_{i}\right)^2}{n}}.
-\tag{12.5}\]</span></span></p>
-<p>E a soma de quadrados do resíduo é dada por (<a href="#eq-sqresiduo" class="quarto-xref"><span>12.6</span></a>)</p>
+\tag{11.8}\]</span></span></p>
+<p>E a soma de quadrados do resíduo é dada por (<a href="#eq-sqresiduo" class="quarto-xref"><span>11.9</span></a>)</p>
 <p><span id="eq-sqresiduo"><span class="math display">\[
 SQResíduo = SQTotal – SQRL.
-\tag{12.6}\]</span></span></p>
+\tag{11.9}\]</span></span></p>
 <p>Em seguida, compara-se o valor de <span class="math inline">\(F\)</span> com o valor crítico (tabelado), consultando a Tabela de <span class="math inline">\(F\)</span> (), com nível de significância <span class="math inline">\(\alpha\)</span> e <span class="math inline">\(v_{1} = 1\)</span> e <span class="math inline">\(v_{2} = n – 2\)</span> graus de liberdade. Rejeita-se <span class="math inline">\(H_0\)</span> ao nível <span class="math inline">\(\alpha\)</span> de significância se:</p>
 <p><span class="math display">\[
 F \geq F_{(1; n-2; \alpha)}.
 \]</span></p>
-<p>Este teste também pode ser realizado por meio da estatística expressa em (<a href="#eq-testeTregressao" class="quarto-xref"><span>12.7</span></a>).</p>
+<p>Este teste também pode ser realizado por meio da estatística expressa em (<a href="#eq-testeTregressao" class="quarto-xref"><span>11.10</span></a>).</p>
 <p><span id="eq-testeTregressao"><span class="math display">\[
 t_{c}=\frac{\hat{\beta}-\beta}{s\left(\hat{\beta}\right)},
-\tag{12.7}\]</span></span></p>
-<p>que tem distribuição <span class="math inline">\(t\)</span> com <span class="math inline">\(v = n – 2\)</span> graus de liberdade, sendo <span class="math inline">\(s\left(\hat{\beta}\right)\)</span> dado por (<a href="#eq-erropadraobeta" class="quarto-xref"><span>12.8</span></a>).</p>
+\tag{11.10}\]</span></span></p>
+<p>que tem distribuição <span class="math inline">\(t\)</span> com <span class="math inline">\(v = n – 2\)</span> graus de liberdade, sendo <span class="math inline">\(s\left(\hat{\beta}\right)\)</span> dado por (<a href="#eq-erropadraobeta" class="quarto-xref"><span>11.11</span></a>).</p>
 <p><span id="eq-erropadraobeta"><span class="math display">\[
 s\left(\hat{\beta}\right)=\sqrt{\frac{\hat{\sigma}^2}{\sum_{i=1}^{n}x_{i}^{2}-\frac{\left(\sum_{i=1}^{n}x_{i}\right)^2}{n}}}=\sqrt{\frac{QMResíduo}{\sum_{i=1}^{n}x_{i}^{2}-\frac{\left(\sum_{i=1}^{n}x_{i}\right)^2}{n}}}.
-\tag{12.8}\]</span></span></p>
-<p>Os intervalos de confiança de <span class="math inline">\((1-\alpha)100\%\)</span> para <span class="math inline">\(\alpha\)</span> e <span class="math inline">\(\beta\)</span> são dados por <a href="#eq-icalfa" class="quarto-xref"><span>12.9</span></a> e <a href="#eq-icbeta" class="quarto-xref"><span>12.10</span></a>, respectivamente.</p>
+\tag{11.11}\]</span></span></p>
+<p>Os intervalos de confiança de <span class="math inline">\((1-\alpha)100\%\)</span> para <span class="math inline">\(\alpha\)</span> e <span class="math inline">\(\beta\)</span> são dados por (<a href="#eq-icalfa" class="quarto-xref"><span>11.12</span></a>) e (<a href="#eq-icbeta" class="quarto-xref"><span>11.13</span></a>), respectivamente.</p>
 <p><span id="eq-icalfa"><span class="math display">\[
 P\left[\hat{\alpha} - t_{\left(v; \frac{\alpha}{2}\right)} s\left(\hat{\alpha}\right) &lt; \alpha &lt; \hat{\alpha} + t_{\left(v; \frac{\alpha}{2}\right)} s\left(\hat{\alpha}\right) \right]=(1-\alpha)100\%,
-\tag{12.9}\]</span></span></p>
+\tag{11.12}\]</span></span></p>
 <p>e</p>
 <p><span id="eq-icbeta"><span class="math display">\[
 P\left[\hat{\beta} - t_{\left(v; \frac{\alpha}{2}\right)} s\left(\hat{\beta}\right) &lt; \beta &lt; \hat{\beta} + t_{\left(v; \frac{\alpha}{2}\right)} s\left(\hat{\beta}\right) \right]=(1-\alpha)100\%,
-\tag{12.10}\]</span></span></p>
+\tag{11.13}\]</span></span></p>
 <p>em que:</p>
 <ul>
-<li><span class="math inline">\(s\left(\hat{\alpha}\right)\)</span> é dado por <a href="#eq-erropadraoalfa" class="quarto-xref"><span>12.11</span></a>.</li>
+<li><span class="math inline">\(s\left(\hat{\alpha}\right)\)</span> é dado por (<a href="#eq-erropadraoalfa" class="quarto-xref"><span>11.14</span></a>).</li>
 </ul>
 <p><span id="eq-erropadraoalfa"><span class="math display">\[
 \begin{aligned}
 s\left(\hat{\alpha}\right)&amp; =\sqrt{\left[\frac{1}{n}+\frac{\bar{\text{x}}}{\sum_{i=1}^{n}x_{i}^{2}-\frac{\left(\sum_{i=1}^{n}x_{i}\right)^2}{n}}\right]\hat{\sigma}^2}\\
 &amp; =\sqrt{\left[\frac{1}{n}+\frac{\bar{\text{x}}}{\sum_{i=1}^{n}x_{i}^{2}-\frac{\left(\sum_{i=1}^{n}x_{i}\right)^2}{n}}\right]QMResíduo}.
 \end{aligned}
-\tag{12.11}\]</span></span></p>
+\tag{11.14}\]</span></span></p>
 <ul>
 <li><span class="math inline">\(t_{\left(v; \frac{\alpha}{2}\right)}\)</span> é o valor crítico (tabelado) na distribuição <span class="math inline">\(t\)</span> com <span class="math inline">\(v = n – 2\)</span> graus de liberdade e <span class="math inline">\(\frac{\alpha}{2}\)</span>.</li>
 </ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Exemplo: Regressão Linear Simples
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Considerando o <span class="citation" data-cites="ex-correlacao">(<a href="references.html#ref-ex-correlacao" role="doc-biblioref"><strong>ex-correlacao?</strong></a>)</span>, e utilizando-se das expressões <a href="#eq-beta" class="quarto-xref"><span>12.2</span></a> e <a href="#eq-alfa" class="quarto-xref"><span>12.3</span></a>, respectivamente, tem-se as seguintes estimativas de <span class="math inline">\(\beta\)</span> e <span class="math inline">\(\alpha\)</span> para a estimação da equação de regressão linear simples.</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>alpha.(Intercept)            beta.X 
-        6300.1429          433.7857 </code></pre>
-</div>
-</div>
+<div id="exm-" class="theorem example">
+<p><span class="theorem-title"><strong>Exemplo 11.2</strong></span> Considerando o <a href="#exm-corr" class="quarto-xref">Exemplo&nbsp;<span>11.1</span></a>, e utilizando-se das expressões (<a href="#eq-beta" class="quarto-xref"><span>11.5</span></a>) e (<a href="#eq-alfa" class="quarto-xref"><span>11.6</span></a>), respectivamente, tem-se as seguintes estimativas de <span class="math inline">\(\beta\)</span> e <span class="math inline">\(\alpha\)</span> para a estimação da equação de regressão linear simples, dadas por:</p>
+<p><span class="math display">\[\begin{align*}
+        \hat{\beta} &amp;=\frac{0,5(6.536,0)+ \cdots +3,5(7.828,0)-\frac{(0,5+ \cdots +3,5)(6.536,0+ \cdots + 7.828,0)}{7}}{\left(0,5^2+ \cdots + 3,5^2\right)-\frac{\left(0,5+ \cdots + 3,5\right)^2 }{7}}\\
+        &amp;= \frac{103.384,5-\frac{(14)(50.174,0)}{7}}{35-\frac{(14)^2}{7}}\\
+        &amp;= 433,7857.
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+        \hat{\alpha} &amp;= \frac{50,174,0}{7}-433,7857\left(\frac{14}{7}\right)\\
+        &amp;= 6.300,1429.
+\end{align*}\]</span></p>
 <p>Logo, a equação de regressão linear simples estimada para o exemplo é dada por:</p>
 <p><span class="math display">\[
 \hat{y}_{i}=6.300,1429 + 433,7857 x_{i}, \quad x_{i} \in [0,5; 3,5].
 \]</span></p>
 <p>A equação indica que espera-se um aumento médio de 433,7857 kg/ha na produtividade da cultura do milho, para cada mm/dia que se aumentar na irrigação.</p>
 <p>Uma característica importante da equação de regressão estimada é que ela é válida dentro do intervalo de X estudado. Nesse intervalo a equação pode ser utilizada para se fazer previsões. Fora do intervalo não se deve usar a equação para previsões, pois não se sabe se as variáveis continuarão apresentando a mesma relação.</p>
-<p>A <a href="#fig-reg02" class="quarto-xref">Figura&nbsp;<span>12.1</span></a> apresenta o gráfico com a reta estimada.</p>
-<div class="cell">
-<div class="cell-output-display">
+<p>A <a href="#fig-reg02" class="quarto-xref">Figura&nbsp;<span>11.4</span></a> apresenta o gráfico com a reta estimada.</p>
 <div id="fig-reg02" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-reg02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="cap11_files/figure-html/fig-reg02-1.png" class="img-fluid figure-img" width="672">
+<img src="images/reg02.png" class="img-fluid figure-img" style="width:50.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reg02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;12.1: Gráfico para a equação de regressão estimada.
+Figura&nbsp;11.4: Gráfico para a equação de regressão estimada.
 </figcaption>
 </figure>
-</div>
-</div>
 </div>
 <p>Para o teste de hipóteses, tem-se as hipóteses:</p>
 <p><span class="math display">\[
@@ -705,23 +679,36 @@ H_{a}: \beta \neq 0,0,
 \]</span></p>
 <p>a um nível de significância de <span class="math inline">\(\alpha=1,0\%\)</span>.</p>
 <p>Para o teste de hipóteses, tem-se as seguintes somas de quadrados:</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>   SQTotal       SQRL  SQResiduo 
-1386611.43 1317190.32   69421.11 </code></pre>
-</div>
-</div>
 <ul>
-<li><span class="math inline">\(SQTotal\)</span> através de <a href="#eq-sqtotal" class="quarto-xref"><span>12.4</span></a> é dada por: <span class="math inline">\(SQTotal = 1.386.611,5\)</span>. Esse valor mede toda a variação ocorrida na produtividade da cultura do milho.</li>
-<li><span class="math inline">\(SQRL\)</span> através de <a href="#eq-sqregressao" class="quarto-xref"><span>12.5</span></a> é dada por: <span class="math inline">\(SQRL = 1.317.190,3\)</span>. Esse valor mede a variação ocorrida na produtividade da cultura do milho, que se deveu à variação nos níveis de irrigação utilizados.</li>
-<li><span class="math inline">\(SQResíduo\)</span> através de <a href="#eq-sqresiduo" class="quarto-xref"><span>12.6</span></a> é dada por: <span class="math inline">\(SQResíduo = 69.421,2\)</span>. Esse valor mede a variação ocorrida na produtividade da cultura do milho, que não foi devido aos níveis de irrigação utilizados, devendo-se a outros fatores não considerados no estudo.</li>
+<li><span class="math inline">\(SQTotal\)</span> através de (<a href="#eq-sqtotal" class="quarto-xref"><span>11.7</span></a>) é dada por:</li>
 </ul>
-<p>Com esses resultados, tem-se o seguinte quadro de análise de variância, apresentado na <a href="#tbl-anava02" class="quarto-xref">Tabela&nbsp;<span>12.2</span></a>.</p>
+<p><span class="math display">\[\begin{align*}
+SQTotal &amp;=\left(6.536,0^2 + \cdots + 7.828,0^2\right)-\frac{\left(6.536,0 + \cdots + 7.828,0\right)^2 }{7}\\
+&amp;= 1.386.611,5.
+\end{align*}\]</span></p>
+<p>Esse valor mede toda a variação ocorrida na produtividade da cultura do milho.</p>
+<ul>
+<li><span class="math inline">\(SQRL\)</span> através de (<a href="#eq-sqregressao" class="quarto-xref"><span>11.8</span></a>) é dada por:</li>
+</ul>
+<p><span class="math display">\[\begin{align*}
+SQRL &amp;= \frac{\left(0,5(6.536,0)+ \cdots +3,5(7.828,0)-\frac{(0,5+ \cdots +3,5)(6.536,0+ \cdots + 7.828,0)}{7}\right)^{2}}{\left(0,5^2+ \cdots + 3,5^2\right)-\frac{\left(0,5+ \cdots + 3,5\right)^2 }{7}}\\
+&amp;= \frac{\left(103.384,5-\frac{(14)(50.174,0)}{7}\right)^{2}}{35-\frac{(14)^{2}}{7}}=\frac{(3.036,5)^2}{7}\\
+&amp;= 1.317.190,3.
+\end{align*}\]</span></p>
+<p>Esse valor mede a variação ocorrida na produtividade da cultura do milho, que se deveu à variação nos níveis de irrigação utilizados.</p>
+<ul>
+<li><span class="math inline">\(SQResíduo\)</span> através de (<a href="#eq-sqresiduo" class="quarto-xref"><span>11.9</span></a>) é dada por:</li>
+</ul>
+<p><span class="math display">\[
+SQResíduo=1.386.611,5 – 1.317.190,3=69.421,2.
+\]</span></p>
+<p>Esse valor mede a variação ocorrida na produtividade da cultura do milho, que não foi devido aos níveis de irrigação utilizados, devendo-se a outros fatores não considerados no estudo.</p>
+<p>Com esses resultados, tem-se o seguinte quadro de análise de variância, apresentado na (<a href="#tbl-anava02" class="quarto-xref">Tabela&nbsp;<span>11.2</span></a>).</p>
 <div class="cell">
 <div id="tbl-anava02" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-anava02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;12.2: Quadro da análise de variância.
+Tabela&nbsp;11.2: Quadro da análise de variância.
 </figcaption>
 <div aria-describedby="tbl-anava02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -764,69 +751,68 @@ Tabela&nbsp;12.2: Quadro da análise de variância.
 </figure>
 </div>
 </div>
-<p>Consultando a tabela <span class="math inline">\(F\)</span>, tem-se que o valor de F que deixa uma probabilidade acima dele de 1,0%, com <span class="math inline">\(v_{1} = 1\)</span> e <span class="math inline">\(v_{2} = 5\)</span> graus de liberdade, é igual a 16,2581.</p>
+<p>Consultando a <a href="tabelas.html#tab-f01" class="quarto-xref">Tabela A&nbsp;<span>6</span></a>, tem-se que o valor de F que deixa uma probabilidade acima dele de 1,0%, com <span class="math inline">\(v_{1} = 1\)</span> e <span class="math inline">\(v_{2} = 5\)</span> graus de liberdade, é igual a 16,2581, conforme esquema abaixo:</p>
+<center>
+<img src="tabs/tab11.6.png" class="img-fluid" style="width:50.0%">
+</center>
 <p>Logo,</p>
 <p><span class="math display">\[
 F_{(1; 5; 0,01)}=16,2581.
 \]</span></p>
+<p>Na <a href="#fig-reg03" class="quarto-xref">Figura&nbsp;<span>11.5</span></a> tem-se as regiões de aceitação e rejeição de <span class="math inline">\(H_0\)</span> na distribuição <span class="math inline">\(F\)</span>.</p>
+<div id="fig-reg03" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-reg03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/reg03.png" class="img-fluid figure-img" style="width:50.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reg03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;11.5: Regiões de aceitação e rejeição de <span class="math inline">\(H_0\)</span>.
+</figcaption>
+</figure>
+</div>
 <p><strong>Decisão (Conclusão)</strong>: <span class="math inline">\(F_{c}=94,87 \in RRH_0\)</span>. Assim, rejeita-se <span class="math inline">\(H_{0}: \beta=0,0\)</span> e aceita-se <span class="math inline">\(H_{a}: \beta \neq 0,0\)</span>. Pode-se concluir que existe uma relação linear entre a produtividade da cultura do milho e os níveis de irrigação utilizados, que pode ser descrita pela equação de regressão ajustada.</p>
 <p>Para a construção dos intervalos de confiança para os parâmetros <span class="math inline">\(\alpha\)</span> e <span class="math inline">\(\beta\)</span> com 95,0% de confiança, tem-se:</p>
 <ul>
 <li><span class="math inline">\((1 - \alpha)=0,95 \Rightarrow \alpha=0,05 \Rightarrow \frac{\alpha}{2}=0,025\)</span>.</li>
 <li><span class="math inline">\(t_{\left(v;\frac{\alpha}{2} \right)}=t_{\left(5;0,025\right)}=2,5706\)</span>.</li>
-<li><span class="math inline">\(s\left(\hat{\beta}\right)\)</span> calculado através de <a href="#eq-erropadraobeta" class="quarto-xref"><span>12.8</span></a> é dado por:</li>
+<li><span class="math inline">\(s\left(\hat{\beta}\right)\)</span> calculado através de (<a href="#eq-erropadraobeta" class="quarto-xref"><span>11.11</span></a>) é dado por:</li>
 </ul>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>   t_crit    s_beta   s_alpha 
- 2.570582 44.536055 99.585647 </code></pre>
-</div>
-</div>
 <ul>
 <li><span class="math inline">\(s\left(\hat{\beta}\right)=44,5361\)</span>.</li>
 <li><span class="math inline">\(s\left(\hat{\alpha}\right)=77,1388\)</span>.</li>
 </ul>
-<p>Para o parâmetro <span class="math inline">\(\alpha\)</span>, o intervalo de confiança é construído através da expressão <a href="#eq-icalfa" class="quarto-xref"><span>12.9</span></a>, dado por:</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>$ic_alpha
-[1] 6044.150 6556.136
-
-$ic_beta
-[1] 319.3021 548.2693</code></pre>
-</div>
-</div>
+<p>Para o parâmetro <span class="math inline">\(\alpha\)</span>, o intervalo de confiança é construído através da expressão (<a href="#eq-icalfa" class="quarto-xref"><span>11.12</span></a>), dado por:</p>
 <p><span class="math display">\[
 \Rightarrow IC_{0,95}(\alpha): [6.101,8499; 6.498,4359].
 \]</span></p>
-<p>E para o parâmetro <span class="math inline">\(\beta\)</span>, o intervalo de confiança é construído através da expressão <a href="#eq-icbeta" class="quarto-xref"><span>12.10</span></a>, dado por:</p>
+<p>E para o parâmetro <span class="math inline">\(\beta\)</span>, o intervalo de confiança é construído através da expressão (<a href="#eq-icbeta" class="quarto-xref"><span>11.13</span></a>), dado por:</p>
 <p><span class="math display">\[
 \Rightarrow IC_{0,95}(\beta): [319,3012; 548,2702].
 \]</span></p>
 </div>
-</div>
 </section>
-<section id="medidas-de-adequação-do-modelo" class="level2" data-number="12.4">
-<h2 data-number="12.4" class="anchored" data-anchor-id="medidas-de-adequação-do-modelo"><span class="header-section-number">12.4</span> Medidas de Adequação do Modelo</h2>
+</section>
+<section id="medidas-de-adequação-do-modelo" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="medidas-de-adequação-do-modelo"><span class="header-section-number">11.4</span> Medidas de Adequação do Modelo</h2>
 <p>A estimação dos parâmetros do modelo requer as suposições de que os erros sejam não correlacionados com variância constante. Os testes de hipóteses requerem que os erros sejam normalmente distribuídos. Assim, é necessário validar essas suposições e conduzir análises para verificar a adequação do modelo ajustado. As técnicas usadas para se medir a adequação de um modelo de regressão linear simples são:</p>
 <ol type="i">
 <li>Coeficiente de determinação - <span class="math inline">\(r^2\)</span>:</li>
 </ol>
-<p>Indica a porcentagem da variação ocorrida nos valores de Y, que foi devido à variação nos valores de X, e é dado por <a href="#eq-r2" class="quarto-xref"><span>12.12</span></a>.</p>
+<p>Indica a porcentagem da variação ocorrida nos valores de Y, que foi devido à variação nos valores de X, e é dado por (<a href="#eq-r2" class="quarto-xref"><span>11.15</span></a>).</p>
 <p><span id="eq-r2"><span class="math display">\[
 r^{2}=\frac{SQRL}{SQTotal}, \quad (0,0 \leq r^{2} \leq 1,0);
-\tag{12.12}\]</span></span></p>
+\tag{11.15}\]</span></span></p>
 <ol start="2" type="i">
 <li>Análise dos resíduos:</li>
 </ol>
-<p>Os resíduos ordinários do modelo de regressão linear simples, definidos por <a href="#eq-residuo" class="quarto-xref"><span>12.13</span></a>.</p>
+<p>Os resíduos ordinários do modelo de regressão linear simples, definidos por (<a href="#eq-residuo" class="quarto-xref"><span>11.16</span></a>).</p>
 <p><span id="eq-residuo"><span class="math display">\[
 \hat{e}_{i}=y_{i}-\hat{y}_{i}.
-\tag{12.13}\]</span></span></p>
-<p>Desenvolvem um importante papel no julgamento da adequação do modelo. A análise dos resíduos é frequentemente útil na verificação da suposição de que os erros sejam distribuídos de forma aproximadamente normal com variância constante. Os resíduos padronizados dados por <a href="#eq-sqresiduopad" class="quarto-xref"><span>12.14</span></a>.</p>
+\tag{11.16}\]</span></span></p>
+<p>Desenvolvem um importante papel no julgamento da adequação do modelo. A análise dos resíduos é frequentemente útil na verificação da suposição de que os erros sejam distribuídos de forma aproximadamente normal com variância constante. Os resíduos padronizados dados por <a href="#eq-sqresiduopad" class="quarto-xref"><span>11.17</span></a>.</p>
 <p><span id="eq-sqresiduopad"><span class="math display">\[
 \hat{d}_{i}=\frac{\hat{e}_{i}}{\sqrt{QMResíduo}}.
-\tag{12.14}\]</span></span></p>
+\tag{11.17}\]</span></span></p>
 <p>Muitas vezes são preferidos em vez dos resíduos ordinários, porque os resíduos padronizados são escalonados de tal forma que seus desvios padrão sejam aproximadamente iguais a um. Consequentemente, resíduos grandes que podem indicar possíveis <em>outliers</em> ou observações discrepantes serão mais fáceis de serem detectados a partir da inspeção dos gráficos residuais.</p>
 <p>Como uma verificação aproximada da normalidade, pode-se construir um gráfico de probabilidade normal dos resíduos. Se os resíduos forem distribuídos normalmente, aproximadamente 95,0% dos resíduos padronizados devem estar dentro do intervalo (-2,0; +2,0). Os resíduos que estiverem fora desse intervalo podem indicar a presença de um <em>outlier</em>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -839,19 +825,19 @@ Exemplo: Adequação do Modelo
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Considerando o <span class="citation" data-cites="ex-correlacao">(<a href="references.html#ref-ex-correlacao" role="doc-biblioref"><strong>ex-correlacao?</strong></a>)</span>, o coeficiente de determinação calculado através de <a href="#eq-r2" class="quarto-xref"><span>12.12</span></a> é dado por:</p>
+<p>Considerando o <span class="citation" data-cites="ex-correlacao">(<a href="references.html#ref-ex-correlacao" role="doc-biblioref"><strong>ex-correlacao?</strong></a>)</span>, o coeficiente de determinação calculado através de <a href="#eq-r2" class="quarto-xref"><span>11.15</span></a> é dado por:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.9499347</code></pre>
 </div>
 </div>
 <p>Esse resultado indica que 94,99% da variação ocorrida na produtividade da cultura do milho foi devida à variação nos níveis de irrigação utilizados.</p>
-<p>Os valores observados e estimados pelo modelo de regressão, bem como os resíduos ordinários e padronizados estão apresentados na <a href="#tbl-reglinear01" class="quarto-xref">Tabela&nbsp;<span>12.3</span></a>.</p>
+<p>Os valores observados e estimados pelo modelo de regressão, bem como os resíduos ordinários e padronizados estão apresentados na <a href="#tbl-reglinear01" class="quarto-xref">Tabela&nbsp;<span>11.3</span></a>.</p>
 <div class="cell">
 <div id="tbl-reglinear01" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-reglinear01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;12.3: Valores observados e estimados pelo modelo de regressão linear simples, resíduos ordinários e padronizados.
+Tabela&nbsp;11.3: Valores observados e estimados pelo modelo de regressão linear simples, resíduos ordinários e padronizados.
 </figcaption>
 <div aria-describedby="tbl-reglinear01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -914,7 +900,7 @@ Tabela&nbsp;12.3: Valores observados e estimados pelo modelo de regressão linea
 </figure>
 </div>
 </div>
-<p>Na <a href="#fig-respad" class="quarto-xref">Figura&nbsp;<span>12.2</span></a> estão plotados os valores estimados pelo modelo de regressão versus os resíduos padronizados, onde pode-se observar que os resíduos são normalmente distribuídos e apresentam uma variância aproximadamente constante.</p>
+<p>Na <a href="#fig-respad" class="quarto-xref">Figura&nbsp;<span>11.6</span></a> estão plotados os valores estimados pelo modelo de regressão versus os resíduos padronizados, onde pode-se observar que os resíduos são normalmente distribuídos e apresentam uma variância aproximadamente constante.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-respad" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -923,7 +909,7 @@ Tabela&nbsp;12.3: Valores observados e estimados pelo modelo de regressão linea
 <img src="cap11_files/figure-html/fig-respad-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-respad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;12.2: Gráfico dos valores estimados <em>versus</em> resíduos padronizados.
+Figura&nbsp;11.6: Gráfico dos valores estimados <em>versus</em> resíduos padronizados.
 </figcaption>
 </figure>
 </div>
@@ -933,9 +919,8 @@ Figura&nbsp;12.2: Gráfico dos valores estimados <em>versus</em> resíduos padro
 </div>
 </div>
 </section>
-</section>
-<section id="exercícios-propostos" class="level1" data-number="13">
-<h1 data-number="13"><span class="header-section-number">13</span> Exercícios propostos</h1>
+<section id="exercícios-propostos" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Exercícios propostos</h1>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -951,7 +936,7 @@ Exercício 1
 <div id="tbl-ex1" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ex1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;13.1: Dados do Exercício 1.
+Tabela&nbsp;12.1: Dados do Exercício 1.
 </figcaption>
 <div aria-describedby="tbl-ex1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1028,7 +1013,7 @@ Exercício 2
 <div id="tbl-ex2" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ex2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;13.2: Dados do Exercício 2.
+Tabela&nbsp;12.2: Dados do Exercício 2.
 </figcaption>
 <div aria-describedby="tbl-ex2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
