@@ -270,8 +270,9 @@ window.Quarto = {
   <li><a href="#teste-para-a-média-de-uma-distribuição-normal" id="toc-teste-para-a-média-de-uma-distribuição-normal" class="nav-link" data-scroll-target="#teste-para-a-média-de-uma-distribuição-normal"><span class="header-section-number">10.7</span> Teste para a Média de uma Distribuição Normal</a>
   <ul class="collapse">
   <li><a href="#grandes-amostras-ou-variância-populacional-conhecida" id="toc-grandes-amostras-ou-variância-populacional-conhecida" class="nav-link" data-scroll-target="#grandes-amostras-ou-variância-populacional-conhecida"><span class="header-section-number">10.7.1</span> Grandes Amostras ou Variância Populacional Conhecida</a></li>
-  <li><a href="#introd" id="toc-introd" class="nav-link" data-scroll-target="#introd"><span class="header-section-number">10.7.2</span> Pequenas Amostras e Variância Populacional Desconhecida</a></li>
+  <li><a href="#peq_amostras" id="toc-peq_amostras" class="nav-link" data-scroll-target="#peq_amostras"><span class="header-section-number">10.7.2</span> Pequenas Amostras e Variância Populacional Desconhecida</a></li>
   </ul></li>
+  <li><a href="#teste-para-a-variância-de-uma-distribuição-normal" id="toc-teste-para-a-variância-de-uma-distribuição-normal" class="nav-link" data-scroll-target="#teste-para-a-variância-de-uma-distribuição-normal"><span class="header-section-number">10.8</span> Teste para a Variância de uma Distribuição Normal</a></li>
   </ul>
 </nav>
     </div>
@@ -553,7 +554,7 @@ Neste caso, os dados do exemplo sugerem um teste unilateral à esquerda. Logo, t
 <p>Neste caso, o teste apropriado é o Teste Z dado por (<a href="#eq-testez" class="quarto-xref"><span>10.1</span></a>).</p>
 Consultando a <a href="tabelas.html#tab-normal02" class="quarto-xref">Tabela A&nbsp;<span>2</span></a>, tem-se que o valor de Z que deixa uma probabilidade acima dele de <span class="math inline">\(0,01\)</span> é igual a <span class="math inline">\(2,33\)</span>. Consulta-se dentro do corpo da tabela o valor referente a <span class="math inline">\(0,01\)</span> ou mais próximo, neste caso o <span class="math inline">\(0,0099\)</span>, conforme esquema abaixo:
 <center>
-<img src="images/tabz01.png" class="img-fluid">
+<img src="tabs/tab10.1.png" class="img-fluid" style="width:80.0%">
 </center>
 Logo,
 <center>
@@ -564,7 +565,7 @@ Logo,
 <div id="fig-th01" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-th01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/th01.png" class="img-fluid figure-img">
+<img src="images/th01.png" class="img-fluid figure-img" style="width:50.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-th01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;10.4: Regiões de aceitação e rejeição de <span class="math inline">\(H_0\)</span>.
@@ -584,8 +585,8 @@ Logo, aceita-se <span class="math inline">\(H_{a}: \mu &lt; 70\)</span>. Portant
 </ol>
 </div>
 </section>
-<section id="introd" class="level3" title="Clique aqui!" data-number="10.7.2">
-<h3 title="Clique aqui!" data-number="10.7.2" class="anchored" data-anchor-id="introd"><span class="header-section-number">10.7.2</span> Pequenas Amostras e Variância Populacional Desconhecida</h3>
+<section id="peq_amostras" class="level3" title="Clique aqui!" data-number="10.7.2">
+<h3 title="Clique aqui!" data-number="10.7.2" class="anchored" data-anchor-id="peq_amostras"><span class="header-section-number">10.7.2</span> Pequenas Amostras e Variância Populacional Desconhecida</h3>
 <p>No caso de pequenas amostras (n &lt; 30), e quando se desconhece a variância populacional <span class="math inline">\(\sigma^2\)</span>, o procedimento do teste é dado da seguinte forma:</p>
 <ol type="i">
 <li>Formular as hipóteses: <span class="math inline">\(H_0\)</span> e <span class="math inline">\(H_a\)</span>.
@@ -621,12 +622,185 @@ H_{a}: \mu &lt; \mu_0.
     t=\frac{\bar{x}-\mu}{\frac{s}{\sqrt{n}}},
 \end{align}
 \tag{10.3}\]</span></span> em que <span class="math inline">\(t \sim t_\nu\)</span>, isto é, <span class="math inline">\(t\)</span> tem distribuição <em>t-Student</em> com <span class="math inline">\(\nu = n - 1\)</span> graus de liberdade.</li>
-<li>Cálculo do valor da estatística do teste através dos dados amostrais, denotado por <span class="math inline">\(t_c\)</span>, dado por <span class="math inline">\(\eqref{eq:testet02}\)</span>. $$ <span class="math display">\[\begin{align}
+<li>Cálculo do valor da estatística do teste através dos dados amostrais, denotado por <span class="math inline">\(t_c\)</span>, dado por (<a href="#eq-testet02" class="quarto-xref"><span>10.4</span></a>). <span id="eq-testet02"><span class="math display">\[
+\begin{align}
 t_{c}=\frac{\bar{x}-\mu_0}{\frac{s}{\sqrt{n}}},
-\end{align}\]</span> em que <span class="math inline">\(\mu_0\)</span> é o valor de <span class="math inline">\(\mu\)</span> sob <span class="math inline">\(H_0\)</span>.</li>
+\end{align}
+\tag{10.4}\]</span></span> em que <span class="math inline">\(\mu_0\)</span> é o valor de <span class="math inline">\(\mu\)</span> sob <span class="math inline">\(H_0\)</span>.</li>
 </ol>
-<p>Em seguida, compara-se o valor de <span class="math inline">\(t_c\)</span> com o valor crítico (<span class="math inline">\(t_{tab}\)</span>), consultando a Tabela de t (Tabela <span class="math inline">\(\ref{tab:tdist}\)</span>).</p>
-Decisão:
+<p>Em seguida, compara-se o valor de <span class="math inline">\(t_c\)</span> com o valor crítico (<span class="math inline">\(t_{tab}\)</span>), consultando a Tabela de t (<a href="tabelas.html#tab-tdist01" class="quarto-xref">Tabela A&nbsp;<span>3</span></a>) .</p>
+<ol start="22" type="a">
+<li><p>Decisão:</p>
+<ul>
+<li>Se <span class="math inline">\(|t_c| &gt; |t_{tab} = t_{(\nu; \alpha)}\)</span> (unilateral) ou <span class="math inline">\(t_{(\nu; \alpha/2)}\)</span> (bilateral)<span class="math inline">\(|\)</span>, então rejeita-se <span class="math inline">\(H_0\)</span>. De outra forma, se <span class="math inline">\(t_c \in RRH_0\)</span>, então rejeita-se <span class="math inline">\(H_0\)</span>;</li>
+<li>Se <span class="math inline">\(|t_c| \leq |t_{tab} = t_{(\nu; \alpha)}\)</span> (unilateral) ou <span class="math inline">\(\textrm{ ou } t_{(\nu; \alpha/2)}\)</span> (bilateral)<span class="math inline">\(|\)</span>, então aceita-se <span class="math inline">\(H_0\)</span>. De outra forma, se <span class="math inline">\(t_c \in RAH_0\)</span>, então aceita-se <span class="math inline">\(H_0\)</span>;</li>
+</ul></li>
+</ol>
+<div id="exm-theucalipto" class="theorem example">
+<p><span class="theorem-title"><strong>Exemplo 10.7</strong></span> Uma empresa florestal afirma que as árvores de uma espécie de Eucalipto pertencentes ao seu povoamento florestal, apresentam em média DAP (diâmetro à altura do peito) de 20,0 cm. Uma amostra de 25 árvores pertencentes a esse povoamento florestal apresentou uma média de 18,0 cm e um desvio padrão de 2,5 cm. Ao nível de 5,0% pode-se aceitar ou não a afirmação da empresa.</p>
+<p>Neste caso, além da amostra ser menor do que 30, também não se conhece o valor da variância populacional, somente a amostral, e assim seguindo os passos descritos anteriormente, tem-se:</p>
+<ol type="i">
+<li>Formular as hipóteses: <span class="math inline">\(H_{0}\)</span> e <span class="math inline">\(H_{a}\)</span>;</li>
+</ol>
+<p>Neste caso, os dados do exemplo sugerem um teste unilateral à esquerda. Logo, tem-se as hipóteses:</p>
+<p><span class="math display">\[\begin{align*}
+        \begin{cases}
+         H_{0}:\mu=20,0;\\
+         H_{a}: \mu &lt; 20,0.
+    \end{cases}
+\end{align*}\]</span></p>
+<ol start="2" type="i">
+<li>Especificar o nível de significância <span class="math inline">\(\alpha\)</span>:</li>
+</ol>
+<p><span class="math display">\[
+\alpha=0,05~\textrm{ou}~5,0\%.
+\]</span></p>
+<ol start="3" type="i">
+<li>Escolha do teste apropriado, estabelecendo a região crítica (<span class="math inline">\(RRH_0\)</span>) na distribuição teórica de probabilidades.</li>
+</ol>
+<p>Neste caso, o teste apropriado é o teste <span class="math inline">\(t\)</span> dado por (<a href="#eq-testet" class="quarto-xref"><span>10.3</span></a>). Consultando a <a href="tabelas.html#tab-tdist01" class="quarto-xref">Tabela A&nbsp;<span>3</span></a>, tem-se que o valor de <span class="math inline">\(t\)</span> que deixa uma probabilidade acima dele de 5,0% com 24 graus de liberdade é igual a 1,7109, conforme esquema abaixo:</p>
+<center>
+<img src="tabs/tab10.2.png" class="img-fluid" style="width:80.0%">
+</center>
+<p>Assim, por simetria, tem-se:</p>
+<p><span class="math display">\[
+t_{tab} = -t_{(24; 0,05)}= -1,7109.
+\]</span></p>
+<p>Na <a href="#fig-th02" class="quarto-xref">Figura&nbsp;<span>10.5</span></a> tem-se as regiões de aceitação e rejeição de <span class="math inline">\(H_{0}\)</span> na distribuição <span class="math inline">\(t\)</span>.</p>
+<div id="fig-th02" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-th02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/th02.png" class="img-fluid figure-img" style="width:50.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-th02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.5: Regiões de aceitação e rejeição de <span class="math inline">\(H_0\)</span>.
+</figcaption>
+</figure>
+</div>
+<ol start="4" type="i">
+<li>Cálculo do valor do teste através dos dados amostrais utilizando a expressão (<a href="#eq-testet02" class="quarto-xref"><span>10.4</span></a>).</li>
+</ol>
+<p><span class="math display">\[
+t_{c}=\frac{18,0-20,0}{\frac{2,5}{\sqrt{25}}}=-4,0.
+\]</span></p>
+<ol start="22" type="a">
+<li>Decisão (Conclusão):</li>
+</ol>
+<center>
+<span class="math inline">\(t_c=-4,0 \in RRH_{0} \Rightarrow\)</span> Rejeita-se <span class="math inline">\(H_{0}:\mu=20,0\)</span>.
+</center>
+<p>Logo, aceita-se <span class="math inline">\(H_{a}: \mu &lt; 20,0\)</span>. Portanto, o DAP médio das árvores do povoamento é menor que 20,0 cm. Diz-se então que o teste foi significativo ao nível de 5,0% de probabilidade.</p>
+</div>
+</section>
+</section>
+<section id="teste-para-a-variância-de-uma-distribuição-normal" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="teste-para-a-variância-de-uma-distribuição-normal"><span class="header-section-number">10.8</span> Teste para a Variância de uma Distribuição Normal</h2>
+<p>O teste de hipóteses para testar a variância de uma população com distribuição normal baseia-se na distribuição Qui-quadrado. O procedimento é dado da seguinte forma:</p>
+<ol type="i">
+<li><p>Formular as hipóteses: <span class="math inline">\(H_0\)</span> e <span class="math inline">\(H_a\)</span>.</p>
+<p><strong>Teste bilateral</strong></p>
+<p><span class="math display">\[
+\begin{cases}
+H_0:\sigma^2=\sigma_0^2,\\
+H_a:\sigma^2\neq\sigma_0^2.
+\end{cases}
+\]</span></p>
+<p><strong>Teste unilateral à direita</strong></p>
+<p><span class="math display">\[
+\begin{cases}
+H_0:\sigma^2=\sigma_0^2,\\
+H_a:\sigma^2&gt;\sigma_0^2.
+\end{cases}
+\]</span></p>
+<p><strong>Teste unilateral à esquerda</strong></p>
+<p><span class="math display">\[
+\begin{cases}
+H_0:\sigma^2=\sigma_0^2,\\
+H_a:\sigma^2&lt;\sigma_0^2.
+\end{cases}
+\]</span></p></li>
+<li><p>Especificar o nível de significância do teste, isto é, o valor de <span class="math inline">\(\alpha\)</span>.</p></li>
+<li><p>Escolher o teste apropriado, estabelecendo a região crítica (<span class="math inline">\(RRH_0\)</span>) na distribuição teórica de probabilidades.</p></li>
+</ol>
+<p>Neste caso, o teste apropriado é o teste <span class="math inline">\(\chi^2\)</span>, cuja estatística é dada por</p>
+<p><span id="eq-testechi01"><span class="math display">\[
+   \chi^2=\frac{(n-1)s^2}{\sigma^2}.
+    \tag{10.5}\]</span></span></p>
+<p>em que</p>
+<p><span class="math display">\[
+   \chi^2\sim\chi^2_\nu,
+   \]</span></p>
+<p>isto é, <span class="math inline">\(\chi^2\)</span> possui distribuição qui-quadrado com <span class="math inline">\(\nu=n-1\)</span> graus de liberdade.</p>
+<ol start="4" type="i">
+<li>Calcular o valor da estatística do teste por meio dos dados amostrais, denotado por <span class="math inline">\(\chi_c^2\)</span>,</li>
+</ol>
+<p><span id="eq-testechi02"><span class="math display">\[
+   \chi_c^2=\frac{(n-1)s^2}{\sigma_0^2}.
+    \tag{10.6}\]</span></span></p>
+<p>em que <span class="math inline">\(\sigma_0^2\)</span> é o valor de <span class="math inline">\(\sigma^2\)</span> sob <span class="math inline">\(H_0\)</span>. Em seguida, compara-se o valor de <span class="math inline">\(\chi_c^2\)</span> com o valor crítico (<span class="math inline">\(\chi^2_{tab}\)</span>), consultando a Tabela de <span class="math inline">\(\chi^2\)</span> (Tabelas <a href="tabelas.html#tab-chi01" class="quarto-xref"><span>4</span></a> e <a href="tabelas.html#tab-chi02" class="quarto-xref"><span>5</span></a>).</p>
+<ol start="22" type="a">
+<li><p>Decisão</p>
+<ul>
+<li>Se <span class="math inline">\(\chi_c^2&gt;\chi^2_{tab}=\chi^2_{(\nu;\alpha)}\)</span> (teste unilateral) ou <span class="math inline">\(\chi^2_{(\nu;\alpha/2)}\)</span> (teste bilateral), rejeita-se <span class="math inline">\(H_0\)</span>. Equivalentemente, se <span class="math inline">\(\chi_c^2\in RRH_0\)</span>, rejeita-se <span class="math inline">\(H_0\)</span>.</li>
+<li>Se <span class="math inline">\(\chi_c^2\le\chi^2_{tab}=\chi^2_{(\nu;\alpha)}\)</span> (teste unilateral) ou <span class="math inline">\(\chi^2_{(\nu;\alpha/2)}\)</span> (teste bilateral), aceita-se <span class="math inline">\(H_0\)</span>. Equivalentemente, se <span class="math inline">\(\chi_c^2\in RAH_0\)</span>, aceita-se <span class="math inline">\(H_0\)</span>.</li>
+</ul></li>
+</ol>
+<div id="exm-qualproduto" class="theorem example">
+<p><span class="theorem-title"><strong>Exemplo 10.8</strong></span> Uma das maneiras de manter sob controle a qualidade de um produto é controlar sua variabilidade. Uma máquina está regulada para encher pacotes de café com variância igual a <span class="math inline">\(100,0\;g^2\)</span>. Uma amostra de tamanho 20 revelou uma variância igual a <span class="math inline">\(129,0\;g^2\)</span>. Com esse resultado, pode-se afirmar que a máquina está desregulada com relação à variância?</p>
+<p>Para verificar essa afirmação, e seguindo-se os passos descritos anteriormente, tem-se:</p>
+<ol type="i">
+<li>Formular as hipóteses: <span class="math inline">\(H_{0}\)</span> e <span class="math inline">\(H_{a}\)</span>.</li>
+</ol>
+<p>Neste caso, os dados sugerem um teste unilateral à direita. Logo, tem-se as hipóteses:</p>
+<p><span class="math display">\[
+   \begin{cases}
+   H_0:\sigma^2=100,0,\\
+   H_a:\sigma^2&gt;100,0.
+   \end{cases}
+   \]</span></p>
+<ol start="2" type="i">
+<li>Especificar o nível de significância <span class="math inline">\(\alpha\)</span>:</li>
+</ol>
+<p><span class="math display">\[
+   \alpha=0,05\quad\text{ou}\quad5,0\%.
+   \]</span></p>
+<ol start="3" type="i">
+<li>Escolha do teste apropriado, estabelecendo a região crítica (<span class="math inline">\(RRH_0\)</span>) na distribuição teórica de probabilidades.</li>
+</ol>
+<p>Neste caso, o teste apropriado é o teste de <span class="math inline">\(\chi^2\)</span> dado por (<a href="#eq-testechi01" class="quarto-xref"><span>10.5</span></a>).</p>
+<p>Consultando as Tabelas <a href="tabelas.html#tab-chi01" class="quarto-xref"><span>4</span></a> e <a href="tabelas.html#tab-chi02" class="quarto-xref"><span>5</span></a>, tem-se que o valor de <span class="math inline">\(\chi^2\)</span> que deixa uma probabilidade acima dele de 5,0% com 19 graus de liberdade é igual a <span class="math inline">\(30,1435\)</span>, conforme esquema abaixo:</p>
+<center>
+<img src="tabs/tab10.3.png" class="img-fluid" style="width:80.0%">
+</center>
+<p>Logo,</p>
+<p><span class="math display">\[
+   \chi^2_{(19;0,05)}=30,1435.
+   \]</span></p>
+<p>Na <a href="#fig-th03" class="quarto-xref">Figura&nbsp;<span>10.6</span></a> tem-se as regiões de aceitação e rejeição de <span class="math inline">\(H_{0}\)</span> na distribuição <span class="math inline">\(\chi^2\)</span>.</p>
+<div id="fig-th03" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-th03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/th3.png" class="img-fluid figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-th03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.6: Regiões de aceitação e rejeição de <span class="math inline">\(H_0\)</span>.
+</figcaption>
+</figure>
+</div>
+<ol start="4" type="i">
+<li>Cálculo do valor do teste através dos dados amostrais utilizando a expressão <a href="#eq-testechi02" class="quarto-xref"><span>10.6</span></a>.</li>
+</ol>
+<p><span class="math display">\[
+   \chi_c^2=\frac{(20-1)\times129,0}{100,0}=24,51.
+   \]</span></p>
+<ol start="22" type="a">
+<li><p>Decisão (Conclusão):</p>
+<p><span class="math display">\[
+\chi_c^2=24,51\in RAH_0 \Rightarrow \textrm{aceita-se } H_0.
+\]</span></p></li>
+</ol>
+<p>Logo, aceita-se <span class="math inline">\(H_{0}: \sigma^{2}=100,0\)</span>, ou seja, a máquina está regulada com relação à variância. Diz-se então que o teste foi não significativo ao nível de 5,0% de probabilidade.</p>
+</div>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
@@ -688,7 +862,6 @@ SOUZA, G. S. <strong>Introdução aos <span>M</span>odelos de <span>R</span>egre
 STEEL, R. G. D.; TORRIE, J. H. <strong>Principles and procedures of statistics: A biometrical approach</strong>. 2. ed. New York: McGraw-Hill Book Company, 1980. p. 512
 </div>
 </div>
-</section>
 </section>
 
 </main> <!-- /main -->

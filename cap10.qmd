@@ -245,7 +245,7 @@ Neste caso, o teste apropriado é o Teste Z dado por ([-@eq-testez]).
     
 Consultando a @tab-normal02, tem-se que o valor de Z que deixa uma probabilidade acima dele de $0,01$ é igual a $2,33$. Consulta-se dentro do corpo da tabela o valor referente a $0,01$ ou mais próximo, neste caso o $0,0099$, conforme esquema abaixo:
 <center>
-![](images/tabz01.png)
+![](tabs/tab10.1.png){width=80%}
 </center>
 
 Logo,
@@ -257,7 +257,7 @@ pelo fato da distribuição ser simétrica.
 Na @fig-th01 tem-se as regiões de aceitação e rejeição de $H_{0}$ na distribuição de Z.
 
 
-![Regiões de aceitação e rejeição de $H_0$.](images/th01.png){#fig-th01}
+![Regiões de aceitação e rejeição de $H_0$.](images/th01.png){#fig-th01 width=50%}
 
 
 iv) Cálculo do valor do teste através dos dados amostrais utilizando a expressão ([-@eq-testez02]).
@@ -273,7 +273,7 @@ Logo, aceita-se $H_{a}: \mu < 70$. Portanto, o tempo médio de duração dos enl
 
 :::
 
-### Pequenas Amostras e Variância Populacional Desconhecida {#sec-testetumaamostra id="introd" title="Clique aqui!"}
+### Pequenas Amostras e Variância Populacional Desconhecida {#sec-testetumaamostra id="peq_amostras" title="Clique aqui!"}
 
 No caso de pequenas amostras (n < 30), e quando se desconhece a variância populacional $\sigma^2$,  o procedimento do teste é dado da seguinte forma:
 
@@ -316,19 +316,202 @@ $$
 \end{align}
 $$ {#eq-testet}
 em que $t \sim t_\nu$, isto é, $t$  tem distribuição *t-Student* com $\nu = n - 1$ graus de liberdade.
-iv) Cálculo do valor da estatística do teste através dos dados amostrais, denotado por $t_c$, dado por \eqref{eq:testet02}. 
+iv) Cálculo do valor da estatística do teste através dos dados amostrais, denotado por $t_c$, dado por ([-@eq-testet02]). 
 $$
 \begin{align}
     t_{c}=\frac{\bar{x}-\mu_0}{\frac{s}{\sqrt{n}}},
 \end{align}
+$$ {#eq-testet02}
 em que $\mu_0$ é o valor de $\mu$ sob $H_0$.
 
-Em seguida, compara-se o valor de $t_c$ com o valor crítico ($t_{tab}$), consultando a Tabela de t (Tabela \ref{tab:tdist}).
+Em seguida, compara-se o valor de $t_c$ com o valor crítico ($t_{tab}$), consultando a Tabela de t (@tab-tdist01) .
 
-\item Decisão:
-\begin{itemize}
-  \item Se $|t_c| > |t_{tab} = t_{(\nu; \alpha)}$ (unilateral) ou $t_{(\nu; \alpha/2)}$ (bilateral)$|$, então rejeita-se $H_0$. De outra forma, se $t_c \in RRH_0$, então rejeita-se $H_0$;
-  \item Se $|t_c| \leq |t_{tab} = t_{(\nu; \alpha)}$ (unilateral) ou $\textrm{ ou } t_{(\nu; \alpha/2)}$ (bilateral)$|$, então aceita-se $H_0$. De outra forma, se $t_c \in RAH_0$, então aceita-se $H_0$;
-\end{itemize}
+v) Decisão:
 
+   - Se $|t_c| > |t_{tab} = t_{(\nu; \alpha)}$ (unilateral) ou $t_{(\nu; \alpha/2)}$ (bilateral)$|$, então rejeita-se $H_0$. De outra forma, se $t_c \in RRH_0$, então rejeita-se $H_0$;
+   - Se $|t_c| \leq |t_{tab} = t_{(\nu; \alpha)}$ (unilateral) ou $\textrm{ ou } t_{(\nu; \alpha/2)}$ (bilateral)$|$, então aceita-se $H_0$. De outra forma, se $t_c \in RAH_0$, então aceita-se $H_0$;
+
+:::{#exm-theucalipto} 
+
+Uma empresa florestal afirma que as árvores de uma espécie de Eucalipto pertencentes ao seu povoamento florestal, apresentam em média DAP (diâmetro à altura do peito) de 20,0 cm. Uma amostra de 25 árvores pertencentes a esse povoamento florestal apresentou uma média de 18,0 cm e um desvio padrão de 2,5 cm. Ao nível de 5,0\% pode-se aceitar ou não a afirmação da empresa.
+
+Neste caso, além da amostra ser menor do que 30, também não se conhece o valor da variância populacional, somente a amostral, e assim seguindo os passos descritos anteriormente, tem-se:
+
+i) Formular as hipóteses: $H_{0}$ e $H_{a}$;
+
+Neste caso, os dados do exemplo sugerem um teste unilateral à esquerda. Logo, tem-se as hipóteses:
+
+\begin{align*}
+        \begin{cases}
+         H_{0}:\mu=20,0;\\
+         H_{a}: \mu < 20,0.
+    \end{cases}
+\end{align*}
+
+ii) Especificar o nível de significância $\alpha$:
+
+$$
+\alpha=0,05~\textrm{ou}~5,0\%.
+$$
+
+iii) Escolha do teste apropriado, estabelecendo a região crítica ($RRH_0$) na distribuição teórica de probabilidades. 
+    
+Neste caso, o teste apropriado é o teste $t$ dado por ([-@eq-testet]). Consultando a @tab-tdist01, tem-se que o valor de $t$ que deixa uma probabilidade acima dele de 5,0\% com 24 graus de liberdade é igual a 1,7109, conforme esquema abaixo:
+
+<center>
+![](tabs/tab10.2.png){width=80%}
+</center>
+
+Assim, por simetria, tem-se:
+
+$$
+t_{tab} = -t_{(24; 0,05)}= -1,7109.
+$$
+
+Na @fig-th02 tem-se as regiões de aceitação e rejeição de $H_{0}$ na distribuição $t$.
+
+![Regiões de aceitação e rejeição de $H_0$.](images/th02.png){#fig-th02 width=50%}
+
+
+iv) Cálculo do valor do teste através dos dados amostrais utilizando a expressão ([-@eq-testet02]).
+
+$$
+t_{c}=\frac{18,0-20,0}{\frac{2,5}{\sqrt{25}}}=-4,0.
+$$
+
+
+v) Decisão (Conclusão):
+
+<center>
+$t_c=-4,0 \in RRH_{0} \Rightarrow$ Rejeita-se $H_{0}:\mu=20,0$.
+</center>
+
+Logo, aceita-se $H_{a}: \mu < 20,0$. Portanto, o DAP médio das árvores do povoamento é menor que 20,0 cm. Diz-se então que o teste foi significativo ao nível de 5,0\% de probabilidade.
+
+:::
+
+
+## Teste para a Variância de uma Distribuição Normal
+
+O teste de hipóteses para testar a variância de uma população com distribuição normal baseia-se na distribuição Qui-quadrado. O procedimento é dado da seguinte forma:
+
+i) Formular as hipóteses: $H_0$ e $H_a$.
+
+   **Teste bilateral**
+
+   $$
+   \begin{cases}
+   H_0:\sigma^2=\sigma_0^2,\\
+   H_a:\sigma^2\neq\sigma_0^2.
+   \end{cases}
+   $$
+
+   **Teste unilateral à direita**
+
+   $$
+   \begin{cases}
+   H_0:\sigma^2=\sigma_0^2,\\
+   H_a:\sigma^2>\sigma_0^2.
+   \end{cases}
+   $$
+
+   **Teste unilateral à esquerda**
+
+   $$
+   \begin{cases}
+   H_0:\sigma^2=\sigma_0^2,\\
+   H_a:\sigma^2<\sigma_0^2.
+   \end{cases}
+   $$
+
+ii) Especificar o nível de significância do teste, isto é, o valor de $\alpha$.
+
+iii) Escolher o teste apropriado, estabelecendo a região crítica ($RRH_0$) na distribuição teórica de probabilidades.
+
+Neste caso, o teste apropriado é o teste $\chi^2$, cuja estatística é dada por
+
+   $$
+   \chi^2=\frac{(n-1)s^2}{\sigma^2}.
+   $$ {#eq-testechi01}
+
+   em que
+
+   $$
+   \chi^2\sim\chi^2_\nu,
+   $$
+
+isto é, $\chi^2$ possui distribuição qui-quadrado com $\nu=n-1$ graus de liberdade.
+
+iv) Calcular o valor da estatística do teste por meio dos dados amostrais, denotado por $\chi_c^2$,
+
+   $$
+   \chi_c^2=\frac{(n-1)s^2}{\sigma_0^2}.
+   $$ {#eq-testechi02}
+
+em que $\sigma_0^2$ é o valor de $\sigma^2$ sob $H_0$. Em seguida, compara-se o valor de $\chi_c^2$ com o valor crítico ($\chi^2_{tab}$), consultando a Tabela de $\chi^2$ (Tabelas [-@tab-chi01] e [-@tab-chi02]).
+
+v) Decisão
+
+   - Se
+     $\chi_c^2>\chi^2_{tab}=\chi^2_{(\nu;\alpha)}$ (teste unilateral) ou $\chi^2_{(\nu;\alpha/2)}$ (teste bilateral), rejeita-se $H_0$. Equivalentemente, se $\chi_c^2\in RRH_0$, rejeita-se $H_0$.
+   - Se $\chi_c^2\le\chi^2_{tab}=\chi^2_{(\nu;\alpha)}$ (teste unilateral) ou $\chi^2_{(\nu;\alpha/2)}$ (teste bilateral), aceita-se $H_0$. Equivalentemente, se $\chi_c^2\in RAH_0$, aceita-se $H_0$.
+
+::: {#exm-qualproduto}
+
+Uma das maneiras de manter sob controle a qualidade de um produto é controlar sua variabilidade. Uma máquina está regulada para encher pacotes de café com variância igual a $100,0\;g^2$. Uma amostra de tamanho 20 revelou uma variância igual a $129,0\;g^2$. Com esse resultado, pode-se afirmar que a máquina está desregulada com relação à variância?
+
+Para verificar essa afirmação, e seguindo-se os passos descritos anteriormente, tem-se:
+
+i) Formular as hipóteses: $H_{0}$ e $H_{a}$.
+
+Neste caso, os dados sugerem um teste unilateral à direita. Logo, tem-se as hipóteses:
+
+   $$
+   \begin{cases}
+   H_0:\sigma^2=100,0,\\
+   H_a:\sigma^2>100,0.
+   \end{cases}
+   $$
+
+ii) Especificar o nível de significância $\alpha$:
+
+   $$
+   \alpha=0,05\quad\text{ou}\quad5,0\%.
+   $$
+
+iii) Escolha do teste apropriado, estabelecendo a região crítica ($RRH_0$) na distribuição teórica de probabilidades. 
+
+Neste caso, o teste apropriado é o teste de $\chi^2$ dado por ([-@eq-testechi01]).
+
+Consultando as Tabelas [-@tab-chi01] e [-@tab-chi02], tem-se que o valor de $\chi^2$ que deixa uma probabilidade acima dele de 5,0\% com 19 graus de liberdade é igual a $30,1435$, conforme esquema abaixo:
+
+<center>
+![](tabs/tab10.3.png){width=80%}
+</center>
+
+Logo,
+
+   $$
+   \chi^2_{(19;0,05)}=30,1435.
+   $$
+
+
+Na @fig-th03 tem-se as regiões de aceitação e rejeição de $H_{0}$ na distribuição $\chi^2$.
+
+   ![Regiões de aceitação e rejeição de $H_0$.](images/th3.png){#fig-th03 width=60%}
+
+iv) Cálculo do valor do teste através dos dados amostrais utilizando a expressão  @eq-testechi02.
+
+   $$
+   \chi_c^2=\frac{(20-1)\times129,0}{100,0}=24,51.
+   $$
+
+v) Decisão (Conclusão):
+
+   $$
+   \chi_c^2=24,51\in RAH_0 \Rightarrow \textrm{aceita-se } H_0.
+   $$
+
+Logo, aceita-se $H_{0}: \sigma^{2}=100,0$, ou seja, a máquina está regulada com relação à variância. Diz-se então que o teste foi não significativo ao nível de 5,0\% de probabilidade.
+:::
 
